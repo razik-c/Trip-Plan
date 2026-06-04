@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Albania &amp; Montenegro — Itinerary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f1f0ec; --sheet:#ffffff; --ink:#181818; --mut:#76766f;
+    --line:#e7e6e1; --soft:#f7f6f3; --chip:#fbfaf7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Hanken Grotesk",system-ui,sans-serif; font-size:16.5px; line-height:1.62;
+    padding:34px 16px 70px;
+  }
+  .sheet{max-width:880px;margin:0 auto;background:var(--sheet);
+    border:1px solid var(--line);border-radius:6px;overflow:hidden;
+    box-shadow:0 24px 60px -38px rgba(0,0,0,.35);}
+
+  /* board bar */
+  .board{display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:12px 24px;border-bottom:1px solid var(--line);
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--mut);}
+  .board .mk{width:7px;height:7px;background:var(--ink);display:inline-block;
+    margin-right:9px;vertical-align:middle;}
+  .board b{color:var(--ink);font-weight:500;}
+
+  /* masthead */
+  header{padding:46px 40px 38px;border-bottom:1px solid var(--line);}
+  .kick{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--mut);margin-bottom:18px;}
+  h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;
+    font-size:clamp(34px,7vw,60px);line-height:.99;letter-spacing:-.025em;color:var(--ink);}
+  .route{margin-top:24px;font-family:"JetBrains Mono",monospace;font-size:12.5px;
+    color:var(--ink);letter-spacing:.02em;line-height:2;}
+  .route .arr{color:#c4c3bd;padding:0 5px;}
+
+  /* bands */
+  .band{padding:28px 40px;border-bottom:1px solid var(--line);}
+  .sect{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--mut);margin-bottom:18px;}
+
+  /* flights */
+  .leg{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start;
+    padding:14px 0;border-top:1px solid var(--line);}
+  .leg:first-of-type{border-top:none;}
+  .leg .fno{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--ink);
+    letter-spacing:.04em;padding-top:2px;}
+  .leg .fno small{display:block;color:var(--mut);margin-top:4px;}
+  .leg .r b{font-weight:700;}
+  .leg .r span{display:block;color:var(--mut);font-size:13px;margin-top:3px;
+    font-family:"JetBrains Mono",monospace;}
+
+  /* day */
+  .day{padding:32px 40px 28px;border-bottom:1px solid var(--line);}
+  .day-head{display:flex;align-items:center;gap:15px;margin-bottom:4px;flex-wrap:wrap;}
+  .code{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:12px;
+    letter-spacing:.1em;color:#fff;background:var(--ink);padding:6px 11px;border-radius:4px;white-space:nowrap;}
+  .day-head h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;
+    font-size:25px;letter-spacing:-.02em;line-height:1.1;}
+  .ddate{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--mut);margin:8px 0 22px;}
+
+  .rail{border-left:1px solid var(--line);margin-left:5px;padding-left:26px;
+    display:flex;flex-direction:column;gap:22px;}
+  .item{position:relative;}
+  .item::before{content:"";position:absolute;left:-31.5px;top:6px;width:10px;height:10px;
+    border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--sheet);}
+  .item.stay::before{background:var(--sheet);border:1.5px solid var(--ink);}
+  .item.eat::before{width:7px;height:7px;left:-30px;top:8px;}
+  .time{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:500;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--mut);}
+  .item h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:19px;
+    margin:3px 0 5px;letter-spacing:-.01em;}
+  .item p{font-size:15.5px;color:#3f3f3a;}
+  .costs{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 2px;}
+  .cost{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:500;color:var(--ink);
+    border:1px solid var(--line);background:var(--chip);border-radius:5px;padding:3px 9px;letter-spacing:.01em;}
+  .cost .l{color:var(--mut);}
+  .det{margin-top:8px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mut);
+    display:flex;flex-direction:column;gap:3px;}
+  .det b{color:#54544e;font-weight:500;}
+  .flag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:10px;
+    letter-spacing:.12em;text-transform:uppercase;border-radius:4px;padding:3px 8px;margin-bottom:8px;}
+  .flag.done{color:var(--mut);border:1px solid var(--line);}
+  .flag.book{color:#fff;background:var(--ink);}
+  .note,.warn,.food{margin-top:9px;font-size:14.5px;background:var(--soft);
+    padding:9px 13px;border-radius:0 5px 5px 0;color:#3f3f3a;border-left:2px solid var(--line);}
+  .warn{border-left:3px solid var(--ink);}
+  .note b,.warn b,.food b{color:var(--ink);}
+
+  /* notes */
+  .notes ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+  .notes li{font-size:15px;padding-left:18px;position:relative;color:#3f3f3a;}
+  .notes li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;
+    background:var(--ink);border-radius:1px;}
+  .notes li b{color:var(--ink);font-weight:600;}
+  footer{padding:22px 40px 30px;font-family:"JetBrains Mono",monospace;font-size:11px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--mut);text-align:center;}
+
+  @media (max-width:560px){
+    body{padding:12px 0 40px;}
+    .sheet{border-radius:0;border-left:none;border-right:none;}
+    header,.band,.day,footer,.board{padding-left:20px;padding-right:20px;}
+    .leg{grid-template-columns:1fr;gap:5px;}
+  }
+  @media print{
+    body{background:#fff;}
+    .sheet{box-shadow:none;border:none;}
+    .day,.band,.leg,.note,.warn,.food{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="board"><span><span class="mk"></span>Itinerary</span><span>8 nights · <b>13–21 Jun 2026</b></span></div>
+
+  <header>
+    <div class="kick">Dublin · Tirana · Shkodër · Valbona · Kotor</div>
+    <h1>The Alps, the Bay &amp; the Long Way Round</h1>
+    <div class="route">DUB <span class="arr">&rarr;</span> TIA <span class="arr">&rarr;</span> SHKODËR <span class="arr">&rarr;</span> VALBONA <span class="arr">&rarr;</span> SHKODËR <span class="arr">&rarr;</span> KOTOR <span class="arr">&rarr;</span> TIRANA <span class="arr">&rarr;</span> DUB</div>
+  </header>
+
+  <!-- FLIGHTS -->
+  <div class="band">
+    <div class="sect">Flights · booked</div>
+    <div class="leg"><div class="fno">BA825<small>Sat 13 Jun</small></div>
+      <div class="r"><b>Dublin 08:35 → London Heathrow 10:10</b>
+        <span>DUB T2 → LHR T5 · 1h35m · 3h40m connection</span></div></div>
+    <div class="leg"><div class="fno">BA382<small>Sat 13 Jun</small></div>
+      <div class="r"><b>Heathrow 13:50 → Tirana 18:05</b>
+        <span>LHR T5 → TIA · 3h15m · evening arrival</span></div></div>
+    <div class="leg"><div class="fno">BA379<small>Sun 21 Jun</small></div>
+      <div class="r"><b>Tirana 08:30 → Heathrow 11:00 → Dublin</b>
+        <span>TIA → LHR T5 · at airport by ~06:30</span></div></div>
+  </div>
+
+  <!-- DAY 1 -->
+  <section class="day">
+    <div class="day-head"><span class="code">13.06 · SAT</span><h2>Land in Tirana, transfer to Shkodër</h2></div>
+    <div class="ddate">Day 01</div>
+    <div class="rail">
+      <div class="item"><div class="time">18:05 · arrival</div>
+        <h3>Touch down at Tirana (TIA)</h3>
+        <p>Clear the airport, pull cash from an ATM, and head north — Shkodër is ~80 km away.</p></div>
+      <div class="item"><span class="flag book">Arrange ahead</span>
+        <div class="time">~18:45 → ~21:00</div>
+        <h3>Transfer TIA → Shkodër</h3>
+        <p>Best for an evening arrival: a pre-booked shared shuttle, the Hermes airport bus (confirm last run ~20:10), or a private transfer.</p>
+        <div class="costs"><span class="cost"><span class="l">shared</span> €10–25</span><span class="cost"><span class="l">private ~1.5h</span> €45–55</span></div>
+        <div class="note"><b>Tip</b> Message Corner Hostel (Besi) ahead — they're known for arranging transfers and late check-ins, ideal after dark.</div></div>
+      <div class="item stay"><span class="flag done">Booked · Night 1/4</span>
+        <h3>Corner Hostel, Shkodër</h3>
+        <div class="det"><span><b>Addr</b> Rruga Qemal Draçini, Shkodër 4001</span><span><b>Tel</b> +355 68 218 1111</span></div></div>
+      <div class="item eat"><div class="time">If hungry</div>
+        <h3>Late bite</h3>
+        <div class="costs"><span class="cost">€1–4</span></div>
+        <div class="food"><b></b> A halal shawarma wrap (Street Food Halal does a well-known one), or a warm cheese or spinach byrek from a bakery on the Pedonalja.</div></div>
+    </div>
+  </section>
+
+  <!-- DAY 2 -->
+  <section class="day">
+    <div class="day-head"><span class="code">14.06 · SUN</span><h2>Shkodër &amp; the Mesi Bridge tour</h2></div>
+    <div class="ddate">Day 02</div>
+    <div class="rail">
+      <div class="item eat"><div class="time">Morning</div>
+        <h3>A proper Albanian breakfast</h3>
+        <div class="costs"><span class="cost">€3–6</span></div>
+        <div class="food"><b>What to eat</b> A traditional Albanian breakfast — petulla (fried dough) with honey &amp; soft cheese, eggs, warm bread, Turkish-style coffee and fresh-pressed juices.</div></div>
+      <div class="item"><div class="time">Late morning · free</div>
+        <h3>Explore the old town</h3>
+        <p>Pedonalja, the Marubi photography museum, or rent a bike. Save energy for the afternoon.</p>
+        <div class="costs"><span class="cost"><span class="l">Marubi museum</span> ~€7</span><span class="cost"><span class="l">bike/day</span> ~€5</span></div></div>
+      <div class="item"><span class="flag done">Booked tour</span><div class="time">13:30 (GMT+1)</div>
+        <h3>Mesi Bridge, Kiri River &amp; Waterfalls</h3>
+        <p>Guided trip to the 18th-c. Ottoman stone bridge with river &amp; waterfall stops. Bring swimwear and water shoes — the pools are swimmable in summer.</p></div>
+      <div class="item eat"><div class="time">Evening</div>
+        <h3>Traditional dinner</h3>
+        <div class="costs"><span class="cost">€8–12</span></div>
+        <div class="food"><b> picks</b> Albanian: tavë kosi (baked lamb &amp; yogurt rice), qofte (grilled lamb/beef meatballs), speca të mbushura (stuffed peppers), fërgesë (peppers, tomato &amp; cottage cheese). For Middle Eastern, Shkodër has good halal spots — Rabdan for grills &amp; mezze, Street Food Halal for shawarma.</div></div>
+      <div class="item stay"><span class="flag done">Booked · Night 2/4</span>
+        <h3>Corner Hostel</h3>
+        <p>Pack a small day-bag and set an early alarm — the mountain day starts at dawn.</p></div>
+    </div>
+  </section>
+
+  <!-- DAY 3 -->
+  <section class="day">
+    <div class="day-head"><span class="code">15.06 · MON</span><h2>Komani Lake ferry to Valbona</h2></div>
+    <div class="ddate">Day 03 · the big scenic day</div>
+    <div class="rail">
+      <div class="item"><div class="time">~06:45</div>
+        <h3>Check out &amp; reach the departure point</h3>
+        <p>Departure is from the <b>Berisha office, in front of Hotel Rozafa</b> (Rruga Teuta) — minutes from the hostel. Be early.</p></div>
+      <div class="item"><span class="flag done">Booked · transfer + ferry</span><div class="time">07:00 → 13:15</div>
+        <h3>Shkodër → Koman → Fierzë → Valbona</h3>
+        <p>Van to Koman, the spectacular Komani Lake ferry through the gorge, then a final van up into the valley. One of the great Balkan journeys.</p>
+        <div class="costs"><span class="cost"><span class="l">approx. value</span> €25–35</span></div>
+        <div class="det"><span><b>Ticket</b> KMNLKTRB265107 · Razik Razik · 1 seat</span></div>
+        <div class="note"><b>Tip</b> Sit on deck for the ferry leg; carry snacks &amp; water — limited stops, drinks sold on board.</div></div>
+      <div class="item stay"><span class="flag done">Booked · Valbona, 1 night</span><div class="time">From 14:00</div>
+        <h3>Bujtina Arturi</h3>
+        <p>Family guesthouse deep in the valley. Drop bags and walk the riverbed beneath the peaks.</p>
+        <div class="det"><span><b>Addr</b> Rruga Azem Hajdari, Valbonë</span><span><b>Tel</b> +355 68 338 8170 · Conf. 6633781939</span><span><b>Out</b> before 11:00 tomorrow</span></div></div>
+      <div class="item eat"><div class="time">Evening</div>
+        <h3>Home-cooked mountain dinner</h3>
+        <div class="costs"><span class="cost">€10–15</span></div>
+        <div class="food"><b>Order dinner at the guesthouse on arrival</b> — mountain cooking is naturally : bread, local cheese, byrek, qofte, fresh trout and garden veg. Nowhere else to eat up here, and it's the best meal of the trip.</div>
+        <div class="warn"><b>Cash + offline</b> The valley is cash-only with little signal. Bring enough lek and download offline maps before leaving Shkodër.</div></div>
+    </div>
+  </section>
+
+  <!-- DAY 4 -->
+  <section class="day">
+    <div class="day-head"><span class="code">16.06 · TUE</span><h2>Back to Shkodër — friend inbound</h2></div>
+    <div class="ddate">Day 04</div>
+    <div class="rail">
+      <div class="item eat"><div class="time">Early morning</div>
+        <h3>Breakfast with a view</h3>
+        <div class="costs"><span class="cost">included</span></div>
+        <div class="food">Guesthouse breakfast (served early for travellers), then photos of the morning light on the Accursed Mountains.</div></div>
+      <div class="item"><span class="flag done">Booked transfer</span><div class="time">10:00 · out before 11:00</div>
+        <h3>Valbona → Shkodër</h3>
+        <p>Return down through Fierzë and the Komani ferry. Similar travel afternoon, arriving Shkodër later in the day.</p>
+        <div class="costs"><span class="cost"><span class="l">approx. value</span> €25–35</span></div></div>
+      <div class="item stay"><span class="flag done">Booked · Night 4/4</span>
+        <h3>Corner Hostel (again)</h3>
+        <div class="det"><span><b>Stay</b> 16–17 Jun · 1 night</span></div></div>
+      <div class="item eat"><div class="time">Evening</div>
+        <h3>Last dinner in Albania</h3>
+        <div class="costs"><span class="cost">€6–10</span></div>
+        <div class="food"><b></b> Go Middle Eastern for the last Albania night — Rabdan for mandi-style grills and mezze, or Street Food Halal for shawarma — or keep it Albanian with qofte and stuffed vegetables.</div></div>
+      <div class="item"><div class="time">~midnight</div>
+        <h3>Your friend lands at Tirana</h3>
+        <p>They arrive at TIA around midnight. Simplest: they catch the morning Tirana→Kotor bus (it stops in Shkodër) and you board the same one tomorrow — you meet on board.</p>
+        <div class="warn"><b>Coordinate this</b> A midnight landing means a long wait. Either a few hours at an airport hotel then the morning bus, or a transfer up to Shkodër to leave together. Lock it once you know their exact arrival time.</div></div>
+    </div>
+  </section>
+
+  <!-- DAY 5 -->
+  <section class="day">
+    <div class="day-head"><span class="code">17.06 · WED</span><h2>Cross into Montenegro — Kotor</h2></div>
+    <div class="ddate">Day 05</div>
+    <div class="rail">
+      <div class="item"><span class="flag book">To book</span><div class="time">Morning bus (~10:00)</div>
+        <h3>Shkodër → Kotor</h3>
+        <p>~4 hours, crossing the border at Hani i Hotit. Several operators (e.g. from near Kinema Milenium). <b>Meet your friend on this bus.</b></p>
+        <div class="costs"><span class="cost">€22–26</span></div>
+        <div class="det"><span><b>Carry</b> passport + some euros for the border</span></div></div>
+      <div class="item stay"><span class="flag done">Booked · Kotor, Night 1/3</span><div class="time">Afternoon</div>
+        <h3>Stranger Tides Hostel, Dobrota</h3>
+        <p>Family-run, right on the water in Dobrota, north of the old town. Drop bags, then bus into Kotor to wander the marble lanes as day-trippers thin out.</p>
+        <div class="det"><span><b>Addr</b> Dobrota 220, Kotor 85330</span><span><b>Tel</b> +382 69 413 804 · 17–20 Jun · 3 nights</span><span><b>To town</b> ~45-min walk · hourly blue-line bus · taxi ~€10</span></div>
+        <div class="note"><b>Bonus</b> full kitchen + a swim dock out front — handy for cheap, breakfasts and a morning dip.</div></div>
+      <div class="item eat"><div class="time">Evening</div>
+        <h3>First dinner on the bay</h3>
+        <div class="costs"><span class="cost">€12–18</span></div>
+        <div class="food"><b>Halal, in Dobrota</b> Right by your hostel, Tiha Noć does seafront halal Turkish/Mediterranean — warm breads &amp; dips, grilled meat and seafood. In the old town: Pier65 (Turkish wraps &amp; koftas) or GIROS for a cheap halal gyros.</div></div>
+    </div>
+  </section>
+
+  <!-- DAY 6 -->
+  <section class="day">
+    <div class="day-head"><span class="code">18.06 · THU</span><h2>Old town &amp; the fortress climb</h2></div>
+    <div class="ddate">Day 06</div>
+    <div class="rail">
+      <div class="item"><div class="time">Early — beat the heat</div>
+        <h3>Climb to San Giovanni Fortress</h3>
+        <p>~1,350 steps up the city walls for huge views over the bay. Go early, bring water, wear proper shoes.</p>
+        <div class="costs"><span class="cost"><span class="l">entry</span> €8–15</span></div>
+        <div class="det"><span><b>Allow</b> 1.5–2.5 hrs round trip</span></div></div>
+      <div class="item eat"><div class="time">Midday</div>
+        <h3>Cool down &amp; refuel</h3>
+        <div class="costs"><span class="cost">€10–15</span></div>
+        <div class="food"><b>What to eat</b> Fresh juices and a mezze-style lunch — falafel, hummus, grilled fish, salads. Then swim straight off your hostel's dock in Dobrota.</div></div>
+      <div class="item eat"><div class="time">Sunset</div>
+        <h3>Waterfront dinner</h3>
+        <div class="costs"><span class="cost">€18–28</span></div>
+        <div class="food"><b> seafood</b> Fresh Adriatic fish (grilled sea bass or bream), grilled squid, black (cuttlefish) risotto and salads. For halal, Tiha Noć or Pier65 do grills and Turkish plates. Skip the pršut (cured ).</div></div>
+      <div class="item stay"><span class="flag done">Stranger Tides · Night 2/3</span><h3>Back to your room</h3></div>
+    </div>
+  </section>
+
+  <!-- DAY 7 -->
+  <section class="day">
+    <div class="day-head"><span class="code">19.06 · FRI</span><h2>Perast &amp; Our Lady of the Rocks</h2></div>
+    <div class="ddate">Day 07</div>
+    <div class="rail">
+      <div class="item"><div class="time">Morning</div>
+        <h3>Day trip around the bay</h3>
+        <p>Short local bus or taxi-boat to <b>Perast</b>, the prettiest village on the bay, then a small boat to the island church of <b>Our Lady of the Rocks</b>.</p>
+        <div class="costs"><span class="cost"><span class="l">island boat</span> ~€5</span><span class="cost"><span class="l">or bay tour</span> €20–25</span></div></div>
+      <div class="item eat"><div class="time">Lunch in Perast</div>
+        <h3>Slow waterside lunch</h3>
+        <div class="costs"><span class="cost">€12–18</span></div>
+        <div class="food"><b>What to eat</b> Grilled Adriatic fish, fresh salads and palačinke (pancakes) for dessert, over the water — quieter and prettier than central Kotor.</div></div>
+      <div class="item eat"><div class="time">Evening</div>
+        <h3>Final Kotor dinner</h3>
+        <div class="costs"><span class="cost">€15–22</span></div>
+        <div class="food"><b></b> A last seafood dinner — grilled fish, seafood risotto, calamari — or back to halal Turkish at Tiha Noć / Pier65. Pack tonight; tomorrow is a long travel day.</div></div>
+      <div class="item stay"><span class="flag done">Stranger Tides · Night 3/3</span><h3>Last night on the bay</h3></div>
+    </div>
+  </section>
+
+  <!-- DAY 8 -->
+  <section class="day">
+    <div class="day-head"><span class="code">20.06 · SAT</span><h2>The long way back to Tirana</h2></div>
+    <div class="ddate">Day 08</div>
+    <div class="rail">
+      <div class="item"><span class="flag book">To book — don't skip</span><div class="time">Morning (~08:00–10:40)</div>
+        <h3>Kotor → Tirana</h3>
+        <p>A long haul via Podgorica (some buses stop in Shkodër; a few run to Tirana Airport). Take a morning bus so you arrive with the evening to spare.</p>
+        <div class="costs"><span class="cost"><span class="l">~5–6 hrs</span> €27–32</span></div>
+        <div class="warn"><b>Why today, not tomorrow</b> Your flight leaves at 08:30 on the 21st. No morning bus from Kotor can make it — you must travel back on the 20th and sleep near the airport.</div></div>
+      <div class="item stay"><span class="flag book">To book · Night 8</span><div class="time">Late afternoon / evening</div>
+        <h3>Sleep near the airport</h3>
+        <p>Book any hotel right by TIA — most are a 2-minute walk or free shuttle from the terminal, which clears all morning stress before the early flight.</p>
+        <div class="costs"><span class="cost">€45–70</span></div></div>
+      <div class="item eat"><div class="time">Evening</div>
+        <h3>Dinner</h3>
+        <div class="costs"><span class="cost">€10–20</span></div>
+        <div class="food"><b>Yemeni &amp; Middle Eastern</b> If you head into Tirana (~30–40 min from the airport): Restorant Arabesque does Yemeni-style lamb mandi &amp; chicken kabsa plus shawarma and falafel; Centro is Syrian halal (shawarma, hummus, biryani); Hayal Et is great halal Turkish (Adana kebab, mixed grill, lahmacun). Otherwise eat at the airport hotel.</div></div>
+    </div>
+  </section>
+
+  <!-- DAY 9 -->
+  <section class="day">
+    <div class="day-head"><span class="code">21.06 · SUN</span><h2>Fly home</h2></div>
+    <div class="ddate">Day 09</div>
+    <div class="rail">
+      <div class="item"><div class="time">~06:00</div>
+        <h3>Airport shuttle</h3>
+        <div class="costs"><span class="cost">free shuttle</span></div>
+        <p>Quick breakfast, free shuttle (or 2-min walk) to the terminal, check in.</p></div>
+      <div class="item"><div class="time">08:30 → 11:00</div>
+        <h3>BA379 Tirana → Heathrow → Dublin</h3>
+        <p>Homeward bound. Spend leftover lek before security — it's hard to change outside Albania.</p></div>
+    </div>
+  </section>
+
+  <!-- NOTES -->
+  <div class="band notes">
+    <div class="sect">Good to know</div>
+    <ul>
+      <li><b>Prices shown are rough per-person estimates</b> in each stop — Albania is far cheaper than Kotor, which is peak-priced in June. Items marked "booked" may already be paid.</li>
+      <li><b>Money:</b> Albania uses the lek (~100 ALL ≈ €1); Montenegro uses the euro. Withdraw lek in Shkodër — enough cash for Valbona, which takes no cards. Keep euros for the Kotor border and bus luggage fees.</li>
+      <li><b>Still to lock in:</b> the Tirana airport hotel (20th) and the two cross-border buses — reserve a day or two ahead in summer. Kotor stay (Stranger Tides) is booked.</li>
+      <li><b>Friend meet-up:</b> cleanest plan is the morning bus on the 17th. Confirm their landing time to choose between airport-hotel-then-bus or a transfer up to Shkodër.</li>
+      <li><b>Time zones:</b> Albania and Montenegro are both GMT+1 — no clock change at the border.</li>
+      <li><b>Connectivity:</b> patchy to none in Valbona — download offline maps and save confirmation numbers before Monday.</li>
+     
+      <li><b>Ordering tip:</b> in Montenegro, watch for pršut (cured ) and  sausage on menus — seafood, lamb, chicken and the Turkish grills are all safe bets.</li>
+    </ul>
+  </div>
+
+  <footer>Albania &amp; Montenegro · 13–21 June 2026</footer>
+
+</div>
+</body>
+</html>
