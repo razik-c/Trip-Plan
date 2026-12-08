@@ -1,335 +1,272 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Morocco Itinerary</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Georgia, canyons and the High Caucasus · 22 to 29 Dec 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
+  /* Tokens */
   :root{
-    --bg:#f1f0ec; --sheet:#ffffff; --ink:#181818; --mut:#76766f;
-    --line:#e7e6e1; --soft:#f7f6f3; --chip:#fbfaf7;
+    --paper:#ffffff;
+    --tint:#f2f5f7;
+    --ink:#16222c;
+    --ink-2:#3a4853;
+    --muted:#5a6873;
+    --line:#dde3e8;
+    --glacier:#1d6a99;
+    --glacier-tint:#e8f1f7;
+    --ember:#a9431f;
+    --ember-tint:#f8ece6;
+    --caution-tint:#fdf4dc;
+    --radius:6px;
+    --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:40px; --s7:64px;
+    --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --sans:"Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  html{-webkit-text-size-adjust:100%;}
-  body{
-    background:var(--bg); color:var(--ink);
-    font-family:"Hanken Grotesk",system-ui,sans-serif; font-size:16.5px; line-height:1.62;
-    padding:34px 16px 70px;
-  }
-  .sheet{max-width:880px;margin:0 auto;background:var(--sheet);
-    border:1px solid var(--line);border-radius:6px;overflow:hidden;
-    box-shadow:0 24px 60px -38px rgba(0,0,0,.35);}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 var(--s5)}
+  h1,h2,h3{font-family:var(--serif);font-weight:700;color:var(--ink);text-wrap:balance}
+  h1{font-size:clamp(34px,6vw,46px);line-height:1.1;margin:0 0 var(--s3);letter-spacing:-.01em}
+  h2{font-size:27px;line-height:1.2;margin:var(--s7) 0 var(--s4)}
+  h3{font-size:21px;line-height:1.25;margin:0}
+  p{margin:0 0 var(--s3);text-wrap:pretty}
+  p:last-child{margin-bottom:0}
+  .meta{font-size:15px;color:var(--muted)}
+  a{color:var(--glacier)}
 
-  /* board bar */
-  .board{display:flex;justify-content:space-between;align-items:center;gap:12px;
-    padding:12px 24px;border-bottom:1px solid var(--line);
-    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--mut);}
-  .board .mk{width:7px;height:7px;background:var(--ink);display:inline-block;
-    margin-right:9px;vertical-align:middle;}
-  .board b{color:var(--ink);font-weight:500;}
+  /* Header */
+  header{padding:var(--s7) 0 var(--s6);border-bottom:1px solid var(--line)}
+  .lede{font-size:19px;color:var(--ink-2);max-width:60ch}
+  .facts{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin-top:var(--s5);font-size:15px;color:var(--muted)}
+  .facts b{color:var(--ink);font-weight:600}
 
-  /* masthead */
-  header{padding:46px 40px 38px;border-bottom:1px solid var(--line);}
-  .kick{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.28em;
-    text-transform:uppercase;color:var(--mut);margin-bottom:18px;}
-  h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;
-    font-size:clamp(34px,7vw,60px);line-height:.99;letter-spacing:-.025em;color:var(--ink);}
-  .route{margin-top:24px;font-family:"JetBrains Mono",monospace;font-size:12.5px;
-    color:var(--ink);letter-spacing:.02em;line-height:2;}
-  .route .arr{color:#c4c3bd;padding:0 5px;}
+  /* Flights */
+  .legs{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .leg{padding:var(--s4) var(--s5)}
+  .leg + .leg{border-top:1px solid var(--line)}
+  .leg-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s3)}
+  .leg-head h3{font-size:19px}
+  .seg{display:grid;grid-template-columns:72px 1fr auto;gap:var(--s3);padding:var(--s2) 0;align-items:baseline}
+  .seg .no{font-weight:600;color:var(--glacier);font-size:15px}
+  .seg .dur{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .seg.layover{color:var(--muted);font-size:15px}
+  .seg.layover .no{color:var(--muted);font-weight:400}
+  .t{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+  .clock{margin-top:var(--s3);font-size:15px;color:var(--muted)}
 
-  /* bands */
-  .band{padding:28px 40px;border-bottom:1px solid var(--line);}
-  .sect{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.24em;
-    text-transform:uppercase;color:var(--mut);margin-bottom:18px;}
+  /* Why */
+  .why p{max-width:64ch}
 
-  /* flights */
-  .leg{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start;
-    padding:14px 0;border-top:1px solid var(--line);}
-  .leg:first-of-type{border-top:none;}
-  .leg .fno{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--ink);
-    letter-spacing:.04em;padding-top:2px;}
-  .leg .fno small{display:block;color:var(--mut);margin-top:4px;}
-  .leg .r b{font-weight:700;}
-  .leg .r span{display:block;color:var(--mut);font-size:13px;margin-top:3px;
-    font-family:"JetBrains Mono",monospace;}
+  /* Stays */
+  .stays{list-style:none;margin:0;padding:0}
+  .stays li{display:grid;grid-template-columns:150px 1fr;gap:var(--s4);padding:var(--s4) 0;border-top:1px solid var(--line)}
+  .stays li:last-child{border-bottom:1px solid var(--line)}
+  .stays .when{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .stays b{display:block;font-weight:600}
+  .stays p{font-size:16px;color:var(--ink-2);margin-top:var(--s1)}
 
-  /* stays */
-  .opt{padding:16px 0;border-top:1px solid var(--line);}
-  .opt:first-of-type{border-top:none;}
-  .opt-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;}
-  .opt-head h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:18px;
-    letter-spacing:-.01em;}
-  .opt p{font-size:15px;color:#3f3f3a;margin-top:5px;}
-  .opt.pick{background:var(--soft);border-left:3px solid var(--ink);
-    padding-left:16px;margin:16px 0;border-top:none;}
-  .opt.pick + .opt{border-top:1px solid var(--line);}
-  .verdict{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.14em;
-    text-transform:uppercase;color:#fff;background:var(--ink);border-radius:4px;
-    padding:3px 8px;display:inline-block;margin-bottom:8px;}
+  /* Days */
+  .day{padding:var(--s6) 0 var(--s5);border-top:1px solid var(--line)}
+  .day-head{display:flex;align-items:baseline;gap:var(--s4);margin-bottom:var(--s4)}
+  .daydate{font-family:var(--serif);font-weight:700;font-size:21px;color:var(--glacier);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .day-head .meta{margin-top:2px}
+  .stop{display:grid;grid-template-columns:112px 1fr;gap:var(--s4);padding:var(--s3) 0}
+  .stop .time{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
+  .stop b{font-weight:600}
+  .stop p{margin:var(--s1) 0 0;color:var(--ink-2);max-width:62ch}
+  .cost{display:block;margin-top:var(--s1);font-size:15px;color:var(--muted)}
+  .tag{display:inline-block;font-size:14px;font-weight:600;padding:0 var(--s2);border-radius:var(--radius);margin-right:var(--s2);line-height:1.6}
+  .tag.view{background:var(--glacier-tint);color:var(--glacier)}
+  .tag.thrill{background:var(--ember-tint);color:var(--ember)}
+  .tag.alt{background:var(--tint);color:var(--ink-2)}
+  .heads-up{margin:var(--s3) 0 0 128px;background:var(--caution-tint);border-radius:var(--radius);padding:var(--s3) var(--s4);font-size:16px;max-width:62ch}
 
-  /* day */
-  .day{padding:32px 40px 28px;border-bottom:1px solid var(--line);}
-  .day-head{display:flex;align-items:center;gap:15px;margin-bottom:4px;flex-wrap:wrap;}
-  .code{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:12px;
-    letter-spacing:.1em;color:#fff;background:var(--ink);padding:6px 11px;border-radius:4px;white-space:nowrap;}
-  .day-head h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;
-    font-size:25px;letter-spacing:-.02em;line-height:1.1;}
-  .ddate{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.1em;
-    text-transform:uppercase;color:var(--mut);margin:8px 0 22px;}
+  /* Budget */
+  table{width:100%;border-collapse:collapse;font-size:16px}
+  th,td{text-align:left;padding:var(--s3) var(--s2);border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:15px;font-weight:600;color:var(--muted)}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  td .meta{display:block;font-size:14px}
+  tr.total td{font-weight:700;border-bottom:none;padding-top:var(--s4)}
 
-  .rail{border-left:1px solid var(--line);margin-left:5px;padding-left:26px;
-    display:flex;flex-direction:column;gap:22px;}
-  .item{position:relative;}
-  .item::before{content:"";position:absolute;left:-31.5px;top:6px;width:10px;height:10px;
-    border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--sheet);}
-  .item.stay::before{background:var(--sheet);border:1.5px solid var(--ink);}
-  .item.eat::before{width:7px;height:7px;left:-30px;top:8px;}
-  .time{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:500;
-    letter-spacing:.1em;text-transform:uppercase;color:var(--mut);}
-  .item h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:19px;
-    margin:3px 0 5px;letter-spacing:-.01em;}
-  .item p{font-size:15.5px;color:#3f3f3a;}
-  .costs{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 2px;}
-  .cost{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:500;color:var(--ink);
-    border:1px solid var(--line);background:var(--chip);border-radius:5px;padding:3px 9px;letter-spacing:.01em;}
-  .cost .l{color:var(--mut);}
-  .det{margin-top:8px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mut);
-    display:flex;flex-direction:column;gap:3px;}
-  .det b{color:#54544e;font-weight:500;}
-  .flag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:10px;
-    letter-spacing:.12em;text-transform:uppercase;border-radius:4px;padding:3px 8px;margin-bottom:8px;}
-  .flag.done{color:var(--mut);border:1px solid var(--line);}
-  .flag.book{color:#fff;background:var(--ink);}
-  .note,.warn,.food{margin-top:9px;font-size:14.5px;background:var(--soft);
-    padding:9px 13px;border-radius:0 5px 5px 0;color:#3f3f3a;border-left:2px solid var(--line);}
-  .warn{border-left:3px solid var(--ink);}
-  .note b,.warn b,.food b{color:var(--ink);}
+  /* Notes */
+  .notes{columns:2 300px;column-gap:var(--s6)}
+  .note{break-inside:avoid;margin-bottom:var(--s5)}
+  .note h3{font-family:var(--sans);font-size:17px;font-weight:700;margin-bottom:var(--s1)}
+  .note p{color:var(--ink-2);font-size:16px}
+  .note ul{margin:var(--s1) 0 0;padding-left:20px;color:var(--ink-2);font-size:16px}
 
-  /* notes */
-  .notes ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
-  .notes li{font-size:15px;padding-left:18px;position:relative;color:#3f3f3a;}
-  .notes li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;
-    background:var(--ink);border-radius:1px;}
-  .notes li b{color:var(--ink);font-weight:600;}
-  footer{padding:22px 40px 30px;font-family:"JetBrains Mono",monospace;font-size:11px;
-    letter-spacing:.14em;text-transform:uppercase;color:var(--mut);text-align:center;}
+  footer{margin:var(--s7) 0 var(--s6);padding-top:var(--s4);border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 
-  @media (max-width:560px){
-    body{padding:12px 0 40px;}
-    .sheet{border-radius:0;border-left:none;border-right:none;}
-    header,.band,.day,footer,.board{padding-left:20px;padding-right:20px;}
-    .leg{grid-template-columns:1fr;gap:5px;}
+  @media (max-width:600px){
+    body{font-size:16px}
+    .wrap{padding:0 var(--s4)}
+    header{padding-top:var(--s6)}
+    .leg{padding:var(--s4)}
+    .seg{grid-template-columns:64px 1fr;row-gap:0}
+    .seg .dur{grid-column:2}
+    .stays li{grid-template-columns:1fr;gap:var(--s1)}
+    .day-head{flex-direction:column;gap:0}
+    .stop{grid-template-columns:1fr;gap:var(--s1)}
+    .heads-up{margin-left:0}
   }
   @media print{
-    body{background:#fff;}
-    .sheet{box-shadow:none;border:none;}
-    .day,.band,.leg,.note,.warn,.food,.opt{break-inside:avoid;}
+    body{font-size:12pt}
+    h2{margin-top:var(--s5)}
+    .day{break-inside:avoid}
   }
 </style>
 </head>
 <body>
-<div class="sheet">
+<div class="wrap">
 
-  <div class="board"><span><span class="mk"></span>Itinerary</span><span>3 nights · 4 travellers · <b>25–28 Sep 2026</b></span></div>
-
-  <header>
-    <div class="kick">Dublin · Rabat · Marrakech · Agafay</div>
-    <h1>The Red City, the Stone Desert &amp; the Capital Nobody Stops In</h1>
-    <div class="route">DUB <span class="arr">&rarr;</span> RBA <span class="arr">&rarr;</span> MARRAKECH <span class="arr">&rarr;</span> AGAFAY <span class="arr">&rarr;</span> MARRAKECH <span class="arr">&rarr;</span> RABAT <span class="arr">&rarr;</span> DUB</div>
-  </header>
-
-  <!-- FLIGHTS -->
-  <div class="band">
-    <div class="sect">Flights · booked</div>
-    <div class="leg"><div class="fno">FR162<small>Fri 25 Sep</small></div>
-      <div class="r"><b>Dublin 07:55 → Rabat 10:20</b>
-        <span>DUB → RBA · 2h25m · no clock change</span></div></div>
-    <div class="leg"><div class="fno">FR163<small>Mon 28 Sep</small></div>
-      <div class="r"><b>Rabat 10:40 → Dublin 15:05</b>
-        <span>RBA → DUB · bag drop closes 10:00 · at terminal by 09:00</span></div></div>
+<header>
+  <h1>Georgia, canyons and the High Caucasus</h1>
+  <p class="lede">A hanging walkway 140 m above the Okatse river, a boat through the green Martvili gorge, then up under Mount Kazbek for a snowshoe to Gergeti, a gondola over the main ridge, the 3,279 m top station and one day on skis.</p>
+  <div class="facts">
+    <span><b>22 to 29 Dec 2026</b> · 2 travellers</span>
+    <span>Tbilisi · Kutaisi · Stepantsminda · Gudauri</span>
+    <span>About <b>€2,075</b> for two</span>
   </div>
+</header>
 
-  <!-- STAYS -->
-  <div class="band">
-    <div class="sect">Stays · Confirmed &amp; Booked</div>
+<main>
 
-    <div class="opt pick">
-      <div class="verdict">Marrakech · Fri 25 Sep – Sun 27 Sep</div>
-      <div class="opt-head"><h3>Dar JOMANA</h3></div>
-      <p>Your base for the first two nights, deep in the medina. You check in Friday afternoon and check out Sunday morning. Make sure you confirm bag storage with them for Sunday so you don't have to haul luggage around before the afternoon train.</p>
-    </div>
-
-    <div class="opt pick">
-      <div class="verdict">Rabat · Sun 27 Sep – Mon 28 Sep</div>
-      <div class="opt-head"><h3>Riad Jbara</h3></div>
-      <p>Your final night in the capital. The suite has a shared bathroom layout. Check-in starts at 12:00 (you will arrive late afternoon) and check-out is before 12:00 on Monday. Let them know you'll need an early breakfast on Monday morning.</p>
-    </div>
+<h2>Flights</h2>
+<div class="legs">
+  <div class="leg">
+    <div class="leg-head"><h3>Out · Tue 22 Dec</h3><span class="meta">9h05 in total</span></div>
+    <div class="seg"><span class="no">PC1158</span><span>Dublin <span class="t">12:00 PM</span> → Istanbul SAW <span class="t">7:25 PM</span></span><span class="dur">4h25</span></div>
+    <div class="seg layover"><span class="no">Layover</span><span>Istanbul Sabiha Gökçen</span><span class="dur">2h30</span></div>
+    <div class="seg"><span class="no">PC314</span><span>Istanbul SAW <span class="t">9:55 PM</span> → Tbilisi <span class="t">1:05 AM</span> Wed 23</span><span class="dur">2h10</span></div>
   </div>
-
-  <!-- DAY 1 -->
-  <section class="day">
-    <div class="day-head"><span class="code">25.09 · FRI</span><h2>Land in Rabat, train south to Marrakech</h2></div>
-    <div class="ddate">Day 01</div>
-    <div class="rail">
-      <div class="item"><div class="time">10:20 · arrival</div>
-        <h3>Touch down at Rabat-Salé (RBA)</h3>
-        <p>One terminal, quick immigration. Fill in the arrival card on the plane. Two of you pull 2,000 MAD each from an ATM rather than four people paying the 35 MAD fee. Grab SIMs at the kiosks.</p>
-        <div class="warn"><b>At every ATM and card terminal</b> decline the offer to charge you in euros. Choose dirhams. Dynamic currency conversion costs 3–7%.</div></div>
-
-      <div class="item"><div class="time">11:15</div>
-        <h3>Two taxis to Rabat Ville station</h3>
-        <p>Petit taxis take three passengers, so you always need two cars. Agree the second driver's fare at the same time as the first.</p>
-        <div class="costs"><span class="cost"><span class="l">150 MAD × 2</span> ~75 MAD pp</span></div></div>
-
-      <div class="item"><span class="flag book">Buy at the counter</span><div class="time">~12:00</div>
-        <h3>Train tickets, both legs</h3>
-        <p>Buy Friday's southbound and Sunday's northbound in one go. Five minutes, cash or card. The ONCF website rejects most foreign cards, so this sidesteps the problem entirely.</p>
-        <div class="costs"><span class="cost"><span class="l">2nd class</span> 149 MAD</span><span class="cost"><span class="l">1st class</span> 224–243 MAD</span></div>
-        <div class="note"><b>Take first class.</b> Six-seat compartments, so the four of you take most of one for 3h40, with air conditioning that works.</div></div>
-
-      <div class="item"><div class="time">12:00–13:30 → ~16:30</div>
-        <h3>Rabat Ville → Marrakech</h3>
-        <p>Direct, 3h37, no change at Casablanca. Trains leave roughly hourly.</p></div>
-
-      <div class="item stay"><span class="flag book">Night 1/2</span><div class="time">~17:30</div>
-        <h3>Check in at Dar JOMANA</h3>
-        <p>Marrakech station is in Gueliz, 3 km out. Two taxis, 20–30 MAD each on the meter. Taxis cannot enter the medina, so you get dropped at the nearest gate and walk in. Have the map loaded and drop-off point confirmed.</p></div>
-
-      <div class="item eat"><div class="time">Evening</div>
-        <h3>Jemaa el-Fna</h3>
-        <div class="costs"><span class="cost"><span class="l">stalls</span> 50–80 MAD</span><span class="cost"><span class="l">walking</span> Free</span></div>
-        <div class="food"><b>What to eat</b> Grilled meats, harira soup and tanjia from the square's food stalls. The square is free theatre: storytellers, musicians, and smoke. Sunset is 19:25 and it completely transforms after dark.</div>
-        <div class="note"><b>Hands in pockets</b> crossing the square. Henna artists take your hand uninvited and then ask 200–500 MAD.</div></div>
-    </div>
-  </section>
-
-  <!-- DAY 2 -->
-  <section class="day">
-    <div class="day-head"><span class="code">26.09 · SAT</span><h2>Free sights on foot, then the Agafay Desert</h2></div>
-    <div class="ddate">Day 02 · zero-cost morning, paid afternoon</div>
-    <div class="rail">
-      <div class="item"><div class="time">09:30 · Free</div>
-        <h3>Koutoubia Mosque &amp; Cyber Park</h3>
-        <p>Start your morning admiring the 12th-century Koutoubia minaret (the symbol of the city) from the outside, then cross the road into Arsat Moulay Abdeslam (Cyber Park). It is an immense, impeccably maintained botanical garden with orange trees and fountains. Utterly peaceful and entirely free.</p>
-        <div class="costs"><span class="cost">Free</span></div></div>
-
-      <div class="item"><div class="time">11:00 · Free</div>
-        <h3>The Souks &amp; Rahba Kedima</h3>
-        <p>Plunge into the medina's labyrinth. Head towards Rahba Kedima (Spice Square) where towering piles of ras el hanout, woven baskets, and chameleons fill the plaza. You can easily spend two hours getting lost in the ironworker and leather souks without spending a dirham on entrance fees.</p>
-        <div class="costs"><span class="cost">Free</span></div></div>
-
-      <div class="item eat"><div class="time">13:00</div>
-        <h3>Lunch in the Medina</h3>
-        <div class="costs"><span class="cost">80–120 MAD</span></div>
-        <div class="food"><b>What to eat</b> Look for small, local spots serving chicken tagine with preserved lemon, or grab msemmen (Moroccan flatbread) street-side for a few dirhams.</div></div>
-
-      <div class="item"><span class="flag book">Booked tour</span><div class="time">Pickup 14:00–16:00</div>
-        <h3>Agafay Desert · quad, camel, dinner &amp; fire show</h3>
-        <p>Your one paid excursion. Argan cooperative stop, 45-minute transfer, 40 minutes on a quad, a 15-minute camel ride, sunset over the stone desert, then dinner under Berber tents with music and a fire show. Back around 21:30.</p>
-        <div class="costs"><span class="cost"><span class="l">approx.</span> €25 pp</span><span class="cost"><span class="l">own quad</span> +€15 pp</span></div>
-        <div class="det"><span><b>Quads</b> shared doubles, so four of you take two at no extra cost</span><span><b>Pickup</b> confirmed by WhatsApp, adjusted to sunset</span></div>
-        <div class="note"><b>Wear</b> closed shoes you do not mind wrecking, long sleeves, a jacket for after dark, and a scarf or buff, because quads throw up a lot of grit.</div>
-        <div class="warn"><b>It is not the Sahara.</b> Agafay is stone desert, not dunes. Go for the light, the ride, and the food rather than for total solitude.</div></div>
-
-      <div class="item stay"><span class="flag book">Night 2/2</span><div class="time">~22:00</div>
-        <h3>Back to Dar JOMANA</h3>
-        <p>Pack tonight. Tomorrow you check out early and leave your bags at the riad.</p></div>
-    </div>
-  </section>
-
-  <!-- DAY 3 -->
-  <section class="day">
-    <div class="day-head"><span class="code">27.09 · SUN</span><h2>Menara Gardens, then north to Rabat</h2></div>
-    <div class="ddate">Day 03 · self-guided</div>
-    <div class="rail">
-      <div class="item"><div class="time">08:30</div>
-        <h3>Breakfast, pack, check out, leave bags</h3>
-        <p>Enjoy breakfast at Dar JOMANA, check out by 12:00, and leave your bags with them.</p></div>
-
-      <div class="item"><div class="time">09:30 → 12:00 · Free</div>
-        <h3>Menara Gardens</h3>
-        <p>Skip the expensive Majorelle entry and take a cheap petit taxi (or a 40-minute walk from the medina) to the Menara Gardens. Established in the 12th century, it features a massive reflective basin, an iconic green-tiled pavilion, and endless olive groves. If the sky is clear, the Atlas Mountains reflect perfectly in the water. Entrance to the sprawling gardens is totally free.</p>
-        <div class="costs"><span class="cost">Free</span></div></div>
-
-      <div class="item eat"><div class="time">12:15</div>
-        <h3>Lunch in Gueliz</h3>
-        <div class="costs"><span class="cost">80–120 MAD</span></div>
-        <div class="food">Gueliz is the French-built new town and a completely different city to the medina: wide pavements, cafés, no hustle. Have a cheap local lunch here near the train station.</div></div>
-
-      <div class="item"><div class="time">13:15 → 17:27</div>
-        <h3>Collect bags, train to Rabat</h3>
-        <p>Departures at :50 past most hours. Target the <b>13:50 arriving 17:27</b>; the 14:50 arriving 18:27 is the fallback.</p>
-        <div class="det"><span><b>Luggage</b> overhead shelves only, and stairs rather than lifts at Rabat Ville</span></div></div>
-
-      <div class="item stay"><span class="flag book">Night 3/3</span><div class="time">17:45</div>
-        <h3>Check in at Riad Jbara</h3>
-        <p>Drop bags. Cars cannot enter the medina, so walk the last few minutes in.</p>
-        <div class="det"><span><b>Ask tonight</b> early breakfast, and two taxis for Monday 08:40</span></div></div>
-
-      <div class="item"><div class="time">18:20 · sunset 19:20 · Free</div>
-        <h3>Kasbah of the Oudayas</h3>
-        <p>A small blue-and-white walled quarter above the river mouth, with an Andalusian garden and a café terrace facing the Atlantic. Free to walk into. A stunning, zero-cost reason to arrive in daylight.</p>
-        <div class="costs"><span class="cost">Free</span></div></div>
-
-      <div class="item"><div class="time">20:00 · Free</div>
-        <h3>Hassan Tower &amp; the Mausoleum</h3>
-        <p>An unfinished 12th-century minaret standing in a field of broken columns, dramatically lit at night, with the Mausoleum of Mohammed V beside it. Also entirely free and incredibly impressive after dark.</p>
-        <div class="costs"><span class="cost">Free</span></div></div>
-
-      <div class="item eat"><div class="time">Dinner</div>
-        <h3>Last night in Morocco</h3>
-        <div class="costs"><span class="cost">80–150 MAD</span></div>
-        <div class="food"><b>What to eat</b> Rabat is on the Atlantic, so grab some cheap grilled sardines or sea bass from a hole-in-the-wall in the medina. Spend your remaining dirhams: it is a closed currency.</div></div>
-    </div>
-  </section>
-
-  <!-- DAY 4 -->
-  <section class="day">
-    <div class="day-head"><span class="code">28.09 · MON</span><h2>Fly home</h2></div>
-    <div class="ddate">Day 04</div>
-    <div class="rail">
-      <div class="item eat"><div class="time">08:00</div>
-        <h3>Breakfast at Riad Jbara</h3>
-        <div class="costs"><span class="cost">included</span></div>
-        <div class="food">Ensure you reminded the host on Sunday night that you need breakfast early so you can leave on time.</div></div>
-
-      <div class="item"><div class="time">08:40</div>
-        <h3>Two taxis to Rabat-Salé</h3>
-        <p>Booked through the riad the night before, so the cars are at the gate. Sixteen minutes.</p>
-        <div class="costs"><span class="cost"><span class="l">150 MAD × 2</span> ~75 MAD pp</span></div></div>
-
-      <div class="item"><div class="time">09:00</div>
-        <h3>At the terminal</h3>
-        <p>Bag drop closes at 10:00, giving you plenty of buffer time.</p></div>
-
-      <div class="item"><div class="time">10:40 → 15:05</div>
-        <h3>FR163 Rabat → Dublin</h3>
-        <p>Homeward bound.</p></div>
-    </div>
-  </section>
-
-  <!-- NOTES -->
-  <div class="band notes">
-    <div class="sect">Good to know</div>
-    <ul>
-      <li><b>Budget:</b> roughly €320 per person all in, excluding flights. By swapping paid museums for free botanical gardens and historic sites, your only real outlays now are food, trains, taxis, and the €25 Agafay tour.</li>
-      <li><b>Money:</b> the dirham is a closed currency, so withdraw only what you will spend. Every Moroccan bank now charges foreign cards about 35 MAD per withdrawal, and most cap you at 2,000 MAD. Cash runs the souks, taxis and stalls.</li>
-      <li><b>Petit taxis take three people.</b> Every journey is two cars and the fare is per car, not per person. inDrive and Heetch work in both cities and will send a larger vehicle.</li>
-      <li><b>Scams, briefly:</b> anyone who tells you the medina or the square is closed is steering you to a shop. Anyone who falls into step and starts guiding will bill you. Insist on the taxi meter, "le compteur, s'il vous plaît", and get out if they refuse.</li>
-      <li><b>Entry:</b> Irish passports get 90 days visa-free, no eTA, no forms. Six months' passport validity to be safe.</li>
-      <li><b>Weather:</b> Marrakech is still 32–34 °C in late September, dropping to about 18 °C overnight. Rabat is coastal and milder, around 27 °C. Agafay after dark is genuinely cold in a t-shirt.</li>
-      <li><b>Time zones:</b> Morocco is UTC+1 and Ireland is UTC+1 in September, so no clock change either way.</li>
-      <li><b>Still to lock in:</b> The Agafay tour and travel insurance that covers quad biking (this is commonly excluded as a motorised activity, so read the wording).</li>
-    </ul>
+  <div class="leg">
+    <div class="leg-head"><h3>Back · Tue 29 Dec</h3><span class="meta">8h20 in total</span></div>
+    <div class="seg"><span class="no">PC313</span><span>Tbilisi <span class="t">6:35 AM</span> → Istanbul SAW <span class="t">8:05 AM</span></span><span class="dur">2h30</span></div>
+    <div class="seg layover"><span class="no">Layover</span><span>Istanbul Sabiha Gökçen</span><span class="dur">1h15</span></div>
+    <div class="seg"><span class="no">PC1157</span><span>Istanbul SAW <span class="t">9:20 AM</span> → Dublin <span class="t">10:55 AM</span></span><span class="dur">4h35</span></div>
   </div>
+</div>
+<p class="clock">All times are local. Tbilisi is 4 hours ahead of Dublin, Istanbul 3 hours ahead. Bags are checked through on both legs.</p>
 
-  <footer>Morocco · 25–28 September 2026</footer>
+<h2>Why this route</h2>
+<div class="why">
+  <p>Two very different halves. In the west, the Kutaisi canyons stay green and mossy in December, and Okatse's walkway hangs off a cliff over the gorge. In the north, the Georgian Military Highway climbs into the snow under Kazbek. Every leg is on a public van or shared tour.</p>
+  <p>The canyons go first, while you're fresh and before the mountain days. The trip ends on the Tbilisi side of the Jvari Pass, so a snowstorm on the last days can't cut you off from a 6:35 AM flight.</p>
+  <p>The cost of adding the canyons is one long bus day on the 25th and one fewer morning under Kazbek. Truso and the snowmobile drop out.</p>
+</div>
 
+<h2>Where you sleep</h2>
+<ul class="stays">
+  <li><span class="when">22 Dec · 1 night</span><div><b>Tbilisi, Dingo Hostel · booked · €20</b><p><b>Arrive about 2:15 AM, Wed 23.</b> Land 1:05, out of arrivals around 1:45, then a 25-minute Bolt. Dorm beds for two, €20 in total. 0.1 km from the centre, rated 8.2 on Hostelworld. Message them that you arrive around 2 AM.</p></div></li>
+  <li><span class="when">23 to 25 Dec · 2 nights</span><div><b>Kutaisi, Bao Hostel · booked · €52</b><p><b>Arrive about 3:30 PM, Wed 23.</b> The van gets in around 3:00, then a short taxi from the bus station. Tsereteli St 18, 0.4 km from the centre, rated 9.5. Reception is open 24 hours; pay on arrival by cash or card. Free cancellation until 24 hours before. Ask the staff to book your canyon tour seat and to tell you where the 7 AM Tbilisi van leaves on the 25th.</p></div></li>
+  <li><span class="when">25 to 27 Dec · 2 nights</span><div><b>Stepantsminda, Kazbegi View Cottages · booked · €58</b><p><b>Arrive about 3:45 PM, Fri 25.</b> The van from Didube gets in around 3:30, in time for sunset. Marjanishvili St 22, at the foot of the mountain, rated 8.2. Double room with a glacier view and a balcony. Check-in 3 to 10 PM. Cash only, so bring about 170 lari. Free cancellation until 22 Dec. Ask them for the walking route from the van stop.</p></div></li>
+  <li><span class="when">27 to 28 Dec · 1 night</span><div><b>New Gudauri · booked · €60</b><p><b>Arrive about 11:00 AM, Sun 27,</b> off the Kobi gondola. Check-in is usually mid-afternoon, so leave your bag and ride up to the top station. Walk to the lifts and the ski school. Ask to leave your bag on the 28th.</p></div></li>
+  <li><span class="when">28 Dec · 1 night</span><div><b>Tbilisi, private room · booked · €25</b><p><b>Arrive about 7:30 PM, Mon 28,</b> off the shared minibus. You leave at 4 AM. Pay on arrival.</p></div></li>
+</ul>
+
+<h2>Day by day</h2>
+
+<section class="day">
+  <div class="day-head"><span class="daydate">Tue 22</span><div><h3>Dublin to Tbilisi</h3></div></div>
+  <div class="stop"><span class="time">12:00 PM</span><div><b>PC1158 + PC314 via Istanbul</b><p>Insurance can be checked at the border: health and accident cover of at least 30,000 GEL in total for the whole stay, in English or Georgian. It has to cover skiing, so check the winter sports line of your policy.</p></div></div>
+  <div class="stop"><span class="time">~1:45 AM</span><div><b>Bolt to the hostel</b><p>Order inside arrivals and check the plate. Ignore drivers who walk up to you.</p><span class="cost">~30 GEL</span></div></div>
+</section>
+
+<section class="day">
+  <div class="day-head"><span class="daydate">Wed 23</span><div><h3>West to Kutaisi</h3><div class="meta">An easy travel day after the late landing</div></div></div>
+  <div class="stop"><span class="time">Morning</span><div><b>Sleep in</b><p>Pick up a SIM, cash and a bakery khachapuri, then take the metro (red line) to Didube.</p></div></div>
+  <div class="stop"><span class="time">11:00 → ~3:00</span><div><b>Marshrutka Didube → Kutaisi</b><p>Vans run often through the day and take about 4 hours across the Likhi range. Buy at the window, cash only.</p><span class="cost">~20 GEL</span></div></div>
+  <div class="stop"><span class="time">Evening</span><div><b>Settle in and confirm tomorrow</b><p>Check your canyon tour pick-up time, and check the forecast: rain or snow can close Okatse.</p></div></div>
+</section>
+
+<section class="day">
+  <div class="day-head"><span class="daydate">Thu 24</span><div><h3>Okatse and Martvili canyons</h3><div class="meta">The green half of the trip</div></div></div>
+  <div class="stop"><span class="time">~9:00 AM</span><div><b>Shared canyon tour from Kutaisi</b><p>A group van covers both canyons in one day, which public transport can't do well. Book a seat through your host or at the tour stands in the centre. Entry fees are paid on top.</p><span class="cost">Tour seat, my estimate 50–80 GEL</span></div></div>
+  <div class="stop"><span class="time">~10:00 → 12:30</span><div><span class="tag thrill">Thrill</span><span class="tag view">View</span><b>Okatse Canyon hanging walkway</b><p>A metal walkway bolted to the cliff, about 780 m long, hanging 140 m above the river, ending on a platform that sticks out over the drop. Go on to Kinchkha waterfall nearby if your ticket includes it.</p><span class="cost">30 GEL, or 40 GEL with Kinchkha · off-road shuttle 12 GEL</span></div></div>
+  <div class="stop"><span class="time">~2:00 → 4:30</span><div><span class="tag view">View</span><b>Martvili Canyon and the boat ride</b><p>A narrow limestone gorge with emerald water and moss-covered walls that stay green in winter. Walk the upper paths to the waterfalls, then take the short boat ride into the gorge.</p><span class="cost">40 GEL · boat 20 GEL</span></div></div>
+  <div class="stop"><span class="time">If closed</span><div><span class="tag alt">Plan B</span><b>Martvili plus Prometheus Cave</b><p>Okatse shuts in heavy rain or snow; Martvili usually stays open. Most tours swap Okatse for Prometheus Cave, a huge show cave with an underground boat ride.</p><span class="cost">40 GEL · boat 30 GEL</span></div></div>
+</section>
+
+<section class="day">
+  <div class="day-head"><span class="daydate">Fri 25</span><div><h3>Across the country to Kazbek</h3><div class="meta">The long bus day</div></div></div>
+  <div class="stop"><span class="time">~7:00 → 11:00</span><div><b>Marshrutka Kutaisi → Tbilisi Didube</b><p>Take the earliest van you can. It drops you at Didube, where the Kazbegi vans leave.</p><span class="cost">~20 GEL</span></div></div>
+  <div class="stop"><span class="time">12:00 → ~3:30</span><div><span class="tag view">View</span><b>Marshrutka Didube → Stepantsminda</b><p>Vans leave roughly every hour; the 12:00 or 1:00 gets you in before dark. Sit on the right for the Zhinvali reservoir and the drop into the Devil's Valley after Gudauri. You cross the Jvari Pass at 2,379 m.</p><span class="cost">15–20 GEL, cash</span></div></div>
+  <div class="stop"><span class="time">4:30 → 5:15</span><div><span class="tag view">View</span><b>Sunset on Kazbek</b><p>The last light turns the summit pink while the valley is already in shadow. Watch from your glacier-view balcony.</p></div></div>
+  <p class="heads-up">If you reach Didube after 1:30 PM, or the road past Gudauri is closed, ride only as far as Gudauri tonight. Do the Gudauri days first and go up to Kazbegi once it reopens. Christmas Day is a normal working day here, so vans run as usual.</p>
+</section>
+
+<section class="day">
+  <div class="day-head"><span class="daydate">Sat 26</span><div><h3>Gergeti on foot, then the gorge</h3><div class="meta">The classic view, earned</div></div></div>
+  <div class="stop"><span class="time">~8:15 AM</span><div><span class="tag view">View</span><b>Sunrise on Kazbek</b><p>Clear mornings give the best chance of an open summit. Step outside before breakfast.</p></div></div>
+  <div class="stop"><span class="time">9:30 → 1:00</span><div><span class="tag thrill">Thrill</span><span class="tag view">View</span><b>Walk up to Gergeti Trinity Church</b><p>About 450 m of climbing on the trail from the village to the church at 2,170 m, alone on its ridge with the Kazbek glacier behind. Allow about 1.5 hours up in snow. Wear boots with grip, and buy cheap slip-on ice cleats in town if the path is packed ice. Turn around at the church: the ridge beyond it is avalanche ground in winter and needs a guide.</p><span class="cost">Free</span></div></div>
+  <div class="stop"><span class="time">2:00 → 4:30</span><div><span class="tag view">View</span><b>Dariali Gorge and the frozen Gveleti waterfall</b><p>A slot of sheer rock a few kilometres north, near the Russian border. In midwinter the waterfall is often a column of blue ice. Share a taxi, and skip the last stretch of path if it is icy.</p><span class="cost">Shared taxi ~40 GEL</span></div></div>
+</section>
+
+<section class="day">
+  <div class="day-head"><span class="daydate">Sun 27</span><div><h3>Over the ridge, then to the top</h3><div class="meta">Kobi gondola and the 3,279 m top station</div></div></div>
+  <div class="stop"><span class="time">~8:15 AM</span><div><span class="tag view">View</span><b>Last sunrise on Kazbek</b><p>Your second chance if the 26th was cloudy.</p></div></div>
+  <div class="stop"><span class="time">9:30 AM</span><div><b>Tbilisi-bound marshrutka to the Kobi lower station</b><p>About 20 minutes down the valley. Tell the driver "Kobi, gondola". A local taxi is the backup.</p><span class="cost">~5 GEL</span></div></div>
+  <div class="stop"><span class="time">10:00 → 11:00</span><div><span class="tag view">View</span><span class="tag thrill">Thrill</span><b>Kobi to Gudauri gondola</b><p>Three gondolas over 7.5 km, climbing out of the Kobi valley over the main ridge and down into Gudauri, with Kazbek behind you all the way up. Take your pack on board and buy the ticket at the Kobi booth.</p><span class="cost">Ticket price not confirmed</span></div></div>
+  <div class="stop"><span class="time">If closed</span><div><span class="tag alt">Plan B</span><b>Stay on the marshrutka to Gudauri</b><p>Lifts open in stages from late December. If Kobi isn't running, ride on over the Jvari Pass and get off by the Smart supermarket, about 45 minutes.</p><span class="cost">~10 GEL</span></div></div>
+  <div class="stop"><span class="time">12:00 → 3:30</span><div><span class="tag view">View</span><b>Gondolas to the top station, 3,279 m</b><p>Drop your bag, then ride as high as the lifts go for the widest panorama of the trip, from Kazbek across the main range. Lunch with the view, then ride down. No skis needed.</p><span class="cost">Lift ticket</span></div></div>
+  <div class="stop"><span class="time">Optional</span><div><span class="tag thrill">Thrill</span><b>Snowmobile instead of the top station</b><p>Two hours with a guide on the trails above New Gudauri, with a stop at a viewpoint over the peaks. You drive after a short briefing.</p><span class="cost">From $192</span></div></div>
+  <div class="stop"><span class="time">4:00 → 5:15</span><div><span class="tag view">View</span><b>Sunset at the Gudauri panoramic viewpoint</b><p>The curved platform a few kilometres up the road hangs over the Devil's Valley. Hop on a northbound marshrutka or share a local taxi, and come back before full dark.</p><span class="cost">~5–15 GEL</span></div></div>
+  <div class="stop"><span class="time">Evening</span><div><b>Get your ski gear fitted</b><p>Rent tonight so Monday starts on time. Spend the time on the boots.</p><span class="cost">Set and helmet ~55 GEL a day</span></div></div>
+</section>
+
+<section class="day">
+  <div class="day-head"><span class="daydate">Mon 28</span><div><h3>Ski day</h3><div class="meta">Gudauri</div></div></div>
+  <div class="stop"><span class="time">10:00 → 12:00</span><div><span class="tag thrill">Thrill</span><b>Teach yourself on the beginner slope</b><p>Skis, not a snowboard: your skating balance carries straight over. Start on the gentle learning slope up by the Gudaura top station, not at the bottom. Learn to stop first: tips together, heels pushed out into a wedge. Then link wide wedge turns. Move on to a green run only when you can stop on demand.</p></div></div>
+  <div class="stop"><span class="time">12:00 → 3:30</span><div><b>Practise on your own</b><p>Stay on green runs. Take a break at the Gudaura top station café when your legs need it.</p><span class="cost">Day pass, foreigner rate ~120 GEL</span></div></div>
+  <div class="stop"><span class="time">3:45 PM</span><div><b>Return the gear, collect your bag</b></div></div>
+  <div class="stop"><span class="time">4:30 → ~7:00</span><div><b>Shared minibus to Tbilisi</b><p>A shared service from Kazbegi picks up by the Smart supermarket in Gudauri. Book a seat a day ahead. If you would rather take the marshrutka, stop skiing at 2 PM and catch a Tbilisi-bound van around 2:30 so you are down before dark.</p><span class="cost">~$14 · marshrutka ~15 GEL</span></div></div>
+  <div class="stop"><span class="time">Night</span><div><b>Short sleep</b><p>Two alarms for 3:30 AM.</p></div></div>
+</section>
+
+<section class="day">
+  <div class="day-head"><span class="daydate">Tue 29</span><div><h3>Fly home</h3></div></div>
+  <div class="stop"><span class="time">4:00 AM</span><div><b>Bolt to Tbilisi airport</b><span class="cost">~30 GEL</span></div></div>
+  <div class="stop"><span class="time">6:35 AM</span><div><b>PC313 + PC1157 via Istanbul</b><p>A 1h15 connection, then Dublin at 10:55 AM.</p></div></div>
+</section>
+
+<h2>Budget</h2>
+<table>
+  <thead><tr><th>Item</th><th class="num">Estimate</th></tr></thead>
+  <tbody>
+    <tr><td>Flights<span class="meta">Booked, for two</span></td><td class="num">€1,170</td></tr>
+    <tr><td>Beds, 7 nights<span class="meta">Booked, for two: €20 + €52 + €58 + €60 + €25</span></td><td class="num">€215</td></tr>
+    <tr><td>Ground transport<span class="meta">Marshrutkas, shared taxis, shared minibus, Bolt</span></td><td class="num">€140</td></tr>
+    <tr><td>Canyon day<span class="meta">Tour at €35 each, plus entry fees and the Martvili boat, my estimate €70</span></td><td class="num">€140</td></tr>
+    <tr><td>Kobi gondola<span class="meta">Two tickets, my estimate</span></td><td class="num">€30</td></tr>
+    <tr><td>Top station gondolas<span class="meta">Two tickets, my estimate</span></td><td class="num">€40</td></tr>
+    <tr><td>Ski day<span class="meta">One pass and one rental</span></td><td class="num">€60</td></tr>
+    <tr><td>Food<span class="meta">About €20 a day each</span></td><td class="num">€280</td></tr>
+    <tr class="total"><td>Total for two, about €1,040 each</td><td class="num">~€2,075</td></tr>
+  </tbody>
+</table>
+
+<h2>Before you go</h2>
+<div class="notes">
+  <div class="note"><h3>The road decides</h3><p>The highway past Gudauri closes after heavy snow. Check it on the 25th, 26th and 27th. Keep the Kazbegi and Gudauri bookings free-cancellation so you can swap them around.</p></div>
+  <div class="note"><h3>Snow and lifts</h3><p>Gudauri's season opens in late December and lifts open in stages. Skiing and the Kobi gondola sit at the end of the trip for that reason.</p></div>
+  <div class="note"><h3>Avalanches</h3><p>Without a guide, stop at Gergeti church. The ridge above it and the side valleys are avalanche ground in winter.</p></div>
+  <div class="note"><h3>Money</h3><p>Lari (GEL), about 2.95 to the euro. Vans, guides and small cafés want cash. Activity operators often quote in dollars.</p></div>
+  <div class="note"><h3>Cold</h3><p>Kutaisi is mild and wet, often around 5 to 10°C; the canyon paths can be slippery. Kazbegi and Gudauri sit well below freezing, colder still in the wind on a gondola. Bring waterproof layers, a down jacket, gloves, goggles and boots with grip.</p></div>
+  <div class="note"><h3>Daylight</h3><p>About 8:15 AM to 5:15 PM. Keep outdoor plans inside that window, and never ride a marshrutka after dark.</p></div>
+  <div class="note"><h3>Luggage</h3><p>A 12 kg checked trekking pack plus a small underseat daypack. Wear your boots and down jacket on the plane.</p></div>
+  <div class="note"><h3>Entry</h3><p>Irish passports are visa-free. Six months' validity to be safe. Carry your insurance policy, printed or on your phone.</p></div>
+  <div class="note"><h3>Still to book</h3><ul><li>Insurance with ski cover, for both of you</li><li>Canyon tour for the 24th</li><li>Two shared minibus seats for the 28th</li></ul></div>
+</div>
+
+</main>
+
+<footer>Georgia, canyons and the High Caucasus · 22 to 29 December 2026</footer>
 </div>
 </body>
 </html>
